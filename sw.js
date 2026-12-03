@@ -1,16 +1,17 @@
 // Сгенерировано scripts/build-sw.mjs, не править руками
-const CACHE = 'chuzhak-df63069f152f';
+const CACHE = 'chuzhak-675ab2301674';
 const FILES = [
   "./",
-  "assets/index-Bd4_11zY.js",
-  "assets/index-CMcMoQy2.css",
+  "assets/index-BNhmBuk4.css",
+  "assets/index-H-lcbaJv.js",
   "icons/apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-32.png",
   "icons/icon-512.png",
   "icons/icon.svg",
   "index.html",
-  "manifest.webmanifest"
+  "manifest.webmanifest",
+  "privacy.html"
 ];
 // Скрипт страницы грузится с crossorigin, а сервер может ответить Vary: Origin; без ignoreVary кэш бы его не узнал
 const MATCH = { ignoreVary: true };
