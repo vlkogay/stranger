@@ -1,9 +1,9 @@
 // Сгенерировано scripts/build-sw.mjs, не править руками
-const CACHE = 'chuzhak-b21064daedaf';
+const CACHE = 'chuzhak-fba624a4f389';
 const FILES = [
   "./",
-  "assets/index-BAiIkac9.js",
-  "assets/index-yK4qKA9x.css",
+  "assets/index-CgVUompv.js",
+  "assets/index-DZJ0_eCy.css",
   "icons/apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-32.png",
