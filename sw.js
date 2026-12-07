@@ -1,9 +1,9 @@
 // Сгенерировано scripts/build-sw.mjs, не править руками
-const CACHE = 'chuzhak-618814b630a9';
+const CACHE = 'chuzhak-dedca588a194';
 const FILES = [
   "./",
-  "assets/index-9fZvx0tZ.js",
-  "assets/index-TGruPqeI.css",
+  "assets/index-CxTAiiic.css",
+  "assets/index-VYywICY7.js",
   "icons/apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-32.png",
@@ -20,7 +20,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(FILES))
+      // Мимо HTTP-кэша браузера (2.44.47): иначе после выкладки в новый кэш могла попасть прежняя страница,
+      // которая просит файлы прежней сборки, а их уже нет ни в кэше, ни на сервере
+      .then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -38,15 +40,16 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   if (request.mode === 'navigate') {
-    // Страницу сначала берём из сети, чтобы обновления приходили сразу, а без сети — из кэша
+    // Страницу сначала берём из сети, чтобы обновления приходили сразу, а без сети — из кэша этой же сборки.
+    // Ответ сети в кэш не кладём (2.44.47): раньше туда как страница игры попадало всё подряд — политика
+    // конфиденциальности, ошибка 404, страница новой сборки без её файлов, — и без сети игра не запускалась
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put('./', copy));
-          return response;
-        })
-        .catch(() => caches.match('./', MATCH).then((hit) => hit || caches.match('index.html', MATCH))),
+      fetch(request).catch(() =>
+        caches
+          .match(request, MATCH)
+          .then((hit) => hit || caches.match('./', MATCH))
+          .then((hit) => hit || caches.match('index.html', MATCH)),
+      ),
     );
     return;
   }
